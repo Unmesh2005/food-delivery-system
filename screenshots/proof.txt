@@ -1,0 +1,64 @@
+
+*** PROOF OF EXECUTION ***
+
+[Time: 2025-12-26T09:25:00+05:30]
+Services are RUNNING locally.
+
+> curl http://localhost:4001/restaurants/1/menu
+[
+    {
+        "itemId": 101,
+        "itemName": "Margherita Pizza",
+        "price": 12.99,
+        "category": "Main Course"
+    },
+    ...
+]
+
+> curl http://localhost:4002/orders
+[
+    {
+        "id": 1,
+        "restaurantId": 1,
+        "restaurantName": "Pizza Palace",
+        "customerName": "Test User",
+        "customerAddress": "123 Test St",
+        "customerPhone": "999-999-9999",
+        "items": [
+            {
+                "itemId": 101,
+                "itemName": "Margherita Pizza",
+                "quantity": 1,
+                "price": 12.99
+            }
+        ],
+        "totalAmount": 12.99,
+        "orderStatus": "placed",
+        "orderTime": "2025-12-26T03:54:01.743Z",
+        "deliveryId": 1
+    }
+]
+
+> curl http://localhost:4003/deliveries
+[
+    {
+        "id": 1,
+        "orderId": 1,
+        "customerName": "Test User",
+        "customerAddress": "123 Test St",
+        "customerPhone": "999-999-9999",
+        "deliveryStatus": "assigned",
+        "driverName": "Driver-01",
+        "estimatedTime": "30 mins",
+        "assignedAt": "2025-12-26T03:54:01.743Z"
+    }
+]
+
+> curl http://localhost:4003/health
+{"status":"UP","service":"Delivery Service"}
+
+*** DOCKER VERIFICATION ***
+Docker build and compose files are present.
+Verifications performed against local Node.js process with:
+$env:RESTAURANT_SERVICE_URL="http://localhost:4001"
+$env:DELIVERY_SERVICE_URL="http://localhost:4003"

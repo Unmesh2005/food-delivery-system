@@ -1,0 +1,32 @@
+version: "3.8"
+
+services:
+  restaurant-service:
+    build: ./restaurant-service
+    ports:
+      - "4001:4001"
+    networks:
+      - food-network
+
+  delivery-service:
+    build: ./delivery-service
+    ports:
+      - "4003:4003"
+    networks:
+      - food-network
+
+  order-service:
+    build: ./order-service
+    ports:
+      - "4002:4002"
+    depends_on:
+      - restaurant-service
+      - delivery-service
+    environment:
+      RESTAURANT_SERVICE_URL: http://restaurant-service:4001
+      DELIVERY_SERVICE_URL: http://delivery-service:4003
+    networks:
+      - food-network
+
+networks:
+  food-network:
